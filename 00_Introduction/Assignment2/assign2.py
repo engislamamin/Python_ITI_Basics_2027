@@ -34,26 +34,20 @@ else:
 
 #Task 3: Unique Hobbies & Common Interests
 print("=================Task3==========================")
-def show(values, order):
-    """Print a set as text, listing its items in the order they were first entered."""
-    items = []
-    for item in order:
-        if item in values and item not in items:
-            items.append(item)
-    text = ", ".join(f"'{item}'" for item in items)
-    return "{" + text + "}"
 hobbies = set()
-entered = []
+
 for i in range(1, 6):
     hobby = input(f"Enter hobby {i}: ").strip().lower()
     hobbies.add(hobby)
-    entered.append(hobby)
-friend_hobbies = {"reading", "coding", "swimming"}
-print("Your unique hobbies:", show(hobbies, entered))
-print("Total unique hobbies:", len(hobbies))
-print("Common hobbies:", show(hobbies & friend_hobbies, entered + sorted(friend_hobbies)))
-print("All hobbies:", show(hobbies | friend_hobbies, entered + sorted(friend_hobbies)))
 
+
+print("Your unique hobbies:", hobbies)
+print("Total unique hobbies:", len(hobbies))
+
+friend_hobbies = {"reading", "coding", "swimming"}
+
+print("Common hobbies:", hobbies & friend_hobbies)
+print("All hobbies:", hobbies | friend_hobbies)
 
 #Task 4: Student Grades Directory
 print("=================Task4==========================")
